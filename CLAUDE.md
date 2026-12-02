@@ -1,0 +1,40 @@
+# Portfolio de Mattéo Vandenesse (vdnsocialstudio.com)
+
+Mattéo est français : réponds en français, en le tutoyant. Chaque push sur `main` part en ligne automatiquement (Cloudflare).
+
+## Comment le site est construit
+
+`index.html` est **généré**. Ne le modifie jamais à la main : modifie les sources dans `_src/`, puis lance
+
+```
+python3 _src/build.py
+```
+
+Ce script réécrit `index.html` à la racine.
+
+- `_src/tun.html` : les données. Il contient `PROJECTS` (fiches projets), `LIVE` (vidéos des matchs) et `POSTS` (posts LinkedIn). C'est là qu'on ajoute un projet ou un post.
+- `_src/v1.html` : la page de base (structure, sections, styles, dictionnaire anglais `EN` et règles `RULES`).
+- `_src/li.js`, `_src/li.css` : les feeds LinkedIn, Design, YO Agency et École, et les en-têtes de profil (`FEEDS`, `profHead`).
+- `_src/ig.js`, `_src/ig.css` : le feed Instagram.
+- `_src/u*.js`, `_src/u*.css`, `_src/tint.css` : retouches d'interface.
+- `_src/tun-en.json`, `_src/extra-en.json` : les traductions anglaises (clé = texte français exact). **À chaque texte ajouté, ajoute sa traduction dans `extra-en.json`**, sinon il reste en français sur la version anglaise.
+- `_src/fix.json` : remplacements appliqués à la construction.
+- Les images et vidéos vont dans `media/`, en JPG d'environ 1600 px de large au plus.
+
+`_src/` et ce fichier ne sont pas mis en ligne (voir `.assetsignore`).
+
+## Vérifier avant de publier
+
+1. Sers le site en local : `python3 -m http.server 8840`.
+2. Teste avec Playwright, sur ordi (1440 px) et sur mobile (390 px), en français et avec `?lang=en`. Il ne doit y avoir aucune erreur de page.
+3. Commit en français, puis push sur `main`.
+
+## Règles du site
+
+- Aucune miniature n'est cliquable. On voit les projets uniquement en ouvrant un feed (Instagram, LinkedIn, Design, YO Agency, École).
+- Icônes des feeds : même DA que l'icône Design (Bézier, fond sombre en dégradé, accent jaune). Ne reproduis pas de vrais logos de marques.
+- Pas de clients, de chiffres ni de témoignages inventés. L'alternance n'est pas du freelance. S'il manque une info, signale-la au lieu de l'inventer.
+- Pour chaque photo ou visuel qui n'est pas de Mattéo, indique le crédit (par exemple « Photos : Levallois Metropolitans »).
+- Respecte `prefers-reduced-motion` et garde le focus clavier visible.
+- Ne supprime pas de pages, de médias ou de fonctionnalités sans son accord.
+- L'adresse e-mail et le sujet ntfy du formulaire de contact sont déjà dans les sources : ne les recopie pas ailleurs et ne les partage pas.

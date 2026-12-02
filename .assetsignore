@@ -5,3 +5,6 @@
 README.md
 wrangler.jsonc
 node_modules
+_src
+_src/**
+CLAUDE.md

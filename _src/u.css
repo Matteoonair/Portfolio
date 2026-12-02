@@ -1,0 +1,45 @@
+<style>
+/* ── univers des projets ── */
+.viewer .u-deco{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.viewer .stage{position:relative;z-index:1}
+.viewer[data-u]{transition:background-color 1.2s ease}
+.u-glow,.u-extra{position:absolute;inset:0}
+.u-f{position:absolute;display:block;opacity:var(--o);color:var(--uc,#fff);fill:currentColor;transform:rotate(var(--r));will-change:transform}
+.u-f svg{display:block;width:100%;height:auto}
+.u-up{animation:uUp var(--d) linear infinite}
+.u-down{animation:uDown var(--d) linear infinite}
+.u-side{animation:uSide var(--d) linear infinite}
+@keyframes uUp{0%{transform:translate(0,40vh) rotate(var(--r))}50%{transform:translate(3vw,-10vh) rotate(calc(var(--r) + 14deg))}100%{transform:translate(-2vw,-70vh) rotate(var(--r))}}
+@keyframes uDown{0%{transform:translate(0,-60vh) rotate(0)}50%{transform:translate(4vw,0) rotate(90deg)}100%{transform:translate(-3vw,60vh) rotate(180deg)}}
+@keyframes uSide{0%{transform:translate(-60vw,0)}100%{transform:translate(60vw,0)}}
+/* Octobre Rose · Odysséa : rose, rubans */
+.viewer[data-u=rose]{background:rgba(32,8,20,.96);--accent:#FF7FB8;--uc:#FF7FB8}
+.viewer[data-u=rose] .u-glow{background:radial-gradient(60% 50% at 15% 10%,rgba(255,111,181,.28),transparent 70%),radial-gradient(50% 45% at 90% 90%,rgba(255,150,200,.18),transparent 70%)}
+/* Snowflake : nuit glacée, flocons */
+.viewer[data-u=neige]{background:rgba(6,18,34,.96);--accent:#7CC8FF;--uc:#CFEAFF}
+.viewer[data-u=neige] .u-glow{background:radial-gradient(70% 50% at 50% 0%,rgba(124,200,255,.22),transparent 70%)}
+/* Affiches Noël + Saint-Patrick : nuit étoilée et trèfles */
+.viewer[data-u=fetes]{background:rgba(10,20,40,.96);--accent:#F5C451}
+.viewer[data-u=fetes] .u-etoile{color:#F5C451}.viewer[data-u=fetes] .u-trefle{color:#3DBE6B}
+.viewer[data-u=fetes] .u-glow{background:radial-gradient(50% 45% at 10% 15%,rgba(245,196,81,.18),transparent 70%),radial-gradient(50% 45% at 90% 85%,rgba(61,190,107,.18),transparent 70%)}
+/* File tes fringues : vert pastel, fanions, cintres */
+.viewer[data-u=fringues]{background:rgba(16,32,26,.96);--accent:#9FD8A8;--uc:#CFE9C9}
+.viewer[data-u=fringues] .u-extra{background:no-repeat top center/1400px auto url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 90'%3E%3Cpath d='M0 10 Q350 70 700 30 T1400 20' fill='none' stroke='%23CFE9C9' stroke-opacity='.5' stroke-width='2'/%3E%3Cg fill-opacity='.55'%3E%3Cpath d='M60 26l20 0-10 26z' fill='%23F28C8C'/%3E%3Cpath d='M160 40l20 0-10 26z' fill='%23F5C451'/%3E%3Cpath d='M260 50l20 0-10 26z' fill='%237CC8FF'/%3E%3Cpath d='M360 54l20 0-10 26z' fill='%239FD8A8'/%3E%3Cpath d='M460 50l20 0-10 26z' fill='%23F28C8C'/%3E%3Cpath d='M560 42l20 0-10 26z' fill='%23F5C451'/%3E%3Cpath d='M660 33l20 0-10 26z' fill='%237CC8FF'/%3E%3Cpath d='M760 27l20 0-10 26z' fill='%239FD8A8'/%3E%3Cpath d='M860 24l20 0-10 26z' fill='%23F28C8C'/%3E%3Cpath d='M960 22l20 0-10 26z' fill='%23F5C451'/%3E%3Cpath d='M1060 21l20 0-10 26z' fill='%237CC8FF'/%3E%3Cpath d='M1160 20l20 0-10 26z' fill='%239FD8A8'/%3E%3Cpath d='M1260 20l20 0-10 26z' fill='%23F28C8C'/%3E%3C/g%3E%3C/svg%3E")}
+/* Sport dans la Ville : bleu ciel, ville en silhouette, ballons */
+.viewer[data-u=ville]{background:rgba(8,24,44,.96);--accent:#6BB4FF;--uc:#9CCBFF}
+.viewer[data-u=ville] .u-extra{background:no-repeat bottom center/1600px auto url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 160'%3E%3Cpath fill='%236BB4FF' fill-opacity='.16' d='M0 160V110h60V70h50v40h40V40h70v70h30V90h60V20h40v-20h20v20h30v90h50V60h80v50h40V80h60v30h50V30h90v80h40V70h60v40h40V50h70v60h50V90h60V40h40v70h60V70h50v40h40V30h80v80h40V90h60v70z'/%3E%3C/svg%3E")}
+/* Billets & signatures Metropolitans : noir et jaune, billets, ballons */
+.viewer[data-u=metros]{background:rgba(12,12,10,.97);--accent:#FFE000;--uc:#FFE000}
+.viewer[data-u=metros] .u-glow{background:repeating-linear-gradient(-55deg,transparent 0 140px,rgba(255,224,0,.05) 140px 170px)}
+/* La Minute de l'Emploi : jaune France Travail × Metros, chrono, chevrons */
+.viewer[data-u=emploi]{background:rgba(12,12,10,.97);--accent:#FFE000;--uc:#FFE000}
+.viewer[data-u=emploi] .u-extra{background:no-repeat 92% 80%/min(46vw,520px) auto url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 112' fill='none' stroke='%23FFE000' stroke-opacity='.14' stroke-width='3'%3E%3Ccircle cx='50' cy='62' r='44'/%3E%3Cpath d='M42 6h16M50 6v12M84 24l6-6'/%3E%3C/svg%3E")}
+/* Mallette (YO Agency) : pellicule de film sur les côtés */
+.viewer[data-u=film]{background:rgba(10,10,12,.97);--accent:#E5484D}
+.viewer[data-u=film] .u-extra{background:repeat-y left 18px top/36px 48px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 48'%3E%3Crect x='0' y='0' width='36' height='48' fill='%23ffffff' fill-opacity='.06'/%3E%3Crect x='11' y='14' width='14' height='20' rx='3' fill='%230a0a0c'/%3E%3C/svg%3E"),repeat-y right 18px top/36px 48px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 48'%3E%3Crect x='0' y='0' width='36' height='48' fill='%23ffffff' fill-opacity='.06'/%3E%3Crect x='11' y='14' width='14' height='20' rx='3' fill='%230a0a0c'/%3E%3C/svg%3E");animation:uFilm 20s linear infinite}
+@keyframes uFilm{to{background-position:left 18px top 480px,right 18px top -480px}}
+/* Bord terrain : lignes du terrain */
+.viewer[data-u=terrain]{background:rgba(14,12,8,.97);--uc:#F2B33D}
+.viewer[data-u=terrain] .u-extra{background:no-repeat center/min(140vw,1600px) auto url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' fill='none' stroke='%23F2B33D' stroke-opacity='.1' stroke-width='4'%3E%3Cpath d='M800 0v900'/%3E%3Ccircle cx='800' cy='450' r='120'/%3E%3Crect x='0' y='300' width='300' height='300'/%3E%3Crect x='1300' y='300' width='300' height='300'/%3E%3Cpath d='M0 90a560 560 0 0 1 0 720M1600 90a560 560 0 0 0 0 720'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.u-f,.viewer[data-u=film] .u-extra{animation:none!important}}
+</style>
