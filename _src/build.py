@@ -94,8 +94,8 @@ s = s.replace('</head>', '<style>.pj-hl{width:auto;justify-items:start;grid-temp
 _w = '<span class="w"><i>V</i><i>D</i><i>N</i></span>'
 assert _w in s
 _img = lambda c: f'<img src="logo/vdn-logo-court-blanc.svg" alt="" style="clip-path:inset({c})">'
-s = s.replace(_w, '<span class="lg">' + _img('0 65.3% 0 0') + _img('0 38.8% 0 34.7%') + _img('0 0 0 61.2%') + '</span>', 1)
-s = s.replace('</head>', '<style>#intro .disc,#intro .ring,#intro .dot{display:none!important}#intro .lg{position:relative;width:100%;aspect-ratio:636.5/205.8;margin-bottom:7%}#intro .lg img{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:tslam .42s cubic-bezier(.2,1.2,.3,1) both}#intro .lg img:nth-child(1){animation-delay:.5s}#intro .lg img:nth-child(2){animation-delay:.58s}#intro .lg img:nth-child(3){animation-delay:.66s}</style>\n</head>', 1)
+s = s.replace(_w, '<span class="lg">' + _img('0 79.8% 0 0') + _img('0 29.1% 0 20.2%') + _img('0 0 0 70.9%') + '</span>', 1)
+s = s.replace('</head>', '<style>#intro .disc,#intro .ring,#intro .dot{display:none!important}#intro .lg{position:relative;width:100%;aspect-ratio:154.2/89.8;margin-bottom:7%}#intro .lg img{position:absolute;inset:0;width:100%;height:100%;opacity:0;animation:tslam .42s cubic-bezier(.2,1.2,.3,1) both}#intro .lg img:nth-child(1){animation-delay:.5s}#intro .lg img:nth-child(2){animation-delay:.58s}#intro .lg img:nth-child(3){animation-delay:.66s}</style>\n</head>', 1)
 
 s = s.replace('<span class="core"><i class="bdot"></i><b>VDN</b></span>', '<span class="core"><i class="bdot"></i><img class="blogo" src="logo/vdn-logo-court-noir.svg" alt=""></span>', 1)
 s = s.replace('</head>', '<style>.badge .core img.blogo{display:block;width:62%!important;height:auto!important;max-width:none;position:static!important;inset:auto!important;object-fit:contain!important;transform:none!important;margin-bottom:6%}</style>\n</head>', 1)
