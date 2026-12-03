@@ -95,14 +95,13 @@
 @media (max-width:720px){.appic{width:54px;height:54px}}
 .appv{max-width:760px}
 .apph{margin:0 0 8px}
-.appcov{position:relative;height:clamp(130px,26vw,190px);border-radius:18px;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line);
-  background:radial-gradient(120% 90% at 50% 0%,rgba(242,179,61,.16),transparent 60%),repeating-linear-gradient(-24deg,rgba(255,255,255,.025) 0 2px,transparent 2px 18px),#0E1013}
-.appcov img{max-width:min(80%,540px);max-height:76%;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.5))}
+.appcov{position:relative;height:clamp(110px,24vw,170px);display:grid;place-items:center;background:none;border:0}
+.appcov img{max-width:min(92%,560px);max-height:100%;object-fit:contain}
 .apphb{display:flex;gap:16px;align-items:flex-start;padding:16px 4px 0}
-.appic.big{width:96px;height:96px;margin-top:-58px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.55))}
+.appic.big{width:84px;height:84px}
 .apphb .phid{padding:0;min-width:0}
 .apphb .phs{color:var(--muted);margin:6px 0 0;line-height:1.5}
-@media (max-width:560px){.appic.big{width:76px;height:76px;margin-top:-50px}.apphb{gap:12px}}
+@media (max-width:560px){.appic.big{width:64px;height:64px}.apphb{gap:12px}}
 .apptabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .apptabs button{font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .apptabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#0E1013}
@@ -112,4 +111,5 @@
 .applist .netrow{grid-template-columns:auto 1fr auto}
 .applist .nr-t b{white-space:nowrap}
 .licf .appo{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.viewer:has(.lip){background:#060709}
 </style>
