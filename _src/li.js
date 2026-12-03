@@ -124,7 +124,7 @@ const APPS={
     items:()=>liPosts().map(p=>{const q=(p.texte||'').match(/«\s*(.+?)\s*»/);return {origin:'metro',thumb:p.image,hook:q?q[1]:(p.copy.split('\n')[0]||''),title:(p.texte||'').split(':')[0],video:!!p.video,read:true,open:back=>openLIPost(p,back)};}),unit:['post','posts']},
   design:{name:'VDN Design',kicker:'Créations graphiques',
     note:'Identités, visuels de partenariat, billets, textile, newsletter et affiches. Ouvrez un projet pour voir toutes les créations.',
-    items:()=>['bil','ft','sdlv','octrose','ody','affiches'].map(PRJ).filter(Boolean).map(p=>projItem(p,'design')),unit:['projet','projets']}
+    items:()=>['tshirt','bil','ft','sdlv','octrose','ody','affiches'].map(PRJ).filter(Boolean).map(p=>projItem(p,'design')),unit:['projet','projets']}
 };
 const APPKEYS=['tube','stories','reels','post','link','design'];
 function appIcon(k,cls){const s=el('span','appic '+(cls||''));s.setAttribute('aria-hidden','true');const i=el('img');i.src='media/apps/'+k+'.webp';i.alt='';i.decoding='async';s.appendChild(i);return s;}

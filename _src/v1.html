@@ -1069,7 +1069,7 @@ function livePlayer(m,start){
   setTimeout(()=>load(start||0),0);
   return [box,nav,cap];
 }
-const HOME={orcar:['metro','insta'],octrose:['metro','design'],ft:['metro','design'],bil:['metro','design'],sdlv:['metro','design'],snow:['yo','video'],mallette:['yo','video'],ody:['yo','interne'],affiches:['yo','interne']};
+const HOME={tshirt:['metro','design'],orcar:['metro','insta'],octrose:['metro','design'],ft:['metro','design'],bil:['metro','design'],sdlv:['metro','design'],snow:['yo','video'],mallette:['yo','video'],ody:['yo','interne'],affiches:['yo','interne']};
 function projCard(p){
   const fc=(p.video&&!p.horizontal)?'v':p.id==='orcar'?'p':(['octrose','sdlv','ftf','ft'].includes(p.id)?'h':'');
   const a=el('button','post '+fc);a.type='button';

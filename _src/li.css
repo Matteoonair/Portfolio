@@ -111,5 +111,5 @@
 .applist .netrow{grid-template-columns:auto 1fr auto}
 .applist .nr-t b{white-space:nowrap}
 .licf .appo{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-.viewer:has(.lip){background:#060709}
+.viewer:has(.lip),.viewer:has(.dzback){background:#060709}
 </style>
