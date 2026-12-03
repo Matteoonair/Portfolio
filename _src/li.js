@@ -103,8 +103,8 @@ const projItem=(p,app)=>({origin:origOf(p),thumb:p.poster||(p.images&&p.images[0
   open:back=>{const bk=el('button','btn small dzback','← Retour à '+APPS[app].name);bk.type='button';bk.addEventListener('click',back);openViewer([bk,projectSheet(p)]);if(typeof setU==='function')setU(p.id);}});
 const APPS={
   tube:{name:'VDN Tube',kicker:'Films et vidéos montées',
-    note:'Les vidéos que j’ai tournées et montées de A à Z : aftermovie, vidéo de présentation et film de campagne. Ouvrez une vidéo pour voir le brief, la problématique et les résultats.',
-    items:()=>['ftf','snow','mallette'].map(PRJ).filter(Boolean).map(p=>projItem(p,'tube')),unit:['vidéo','vidéos']},
+    note:'Les vidéos que j’ai tournées et montées de A à Z : aftermovie, vidéo de présentation et films de campagne. Ouvrez une vidéo pour voir le brief, la problématique et les résultats.',
+    items:()=>['ftf','flunch','snow','mallette'].map(PRJ).filter(Boolean).map(p=>projItem(p,'tube')),unit:['vidéo','vidéos']},
   stories:{name:'VDN Stories',kicker:'Stories Instagram du club',
     note:'Stories tournées au téléphone pour le compte Instagram des Levallois Metropolitans : entraînements, avant-match et matchs publiés en direct.',
     items:()=>{const {tr,train}=igData();const out=[];
@@ -123,8 +123,8 @@ const APPS={
     note:'J’écris les textes de ces posts pour la page LinkedIn du club. Sauf mention contraire, les visuels et photos sont réalisés par le club.',
     items:()=>liPosts().map(p=>{const q=(p.texte||'').match(/«\s*(.+?)\s*»/);return {origin:'metro',thumb:p.image,hook:q?q[1]:(p.copy.split('\n')[0]||''),title:(p.texte||'').split(':')[0],video:!!p.video,read:true,open:back=>openLIPost(p,back)};}),unit:['post','posts']},
   design:{name:'VDN Design',kicker:'Créations graphiques',
-    note:'Identités, visuels de partenariat, billets, textile, newsletter, affiches et présentations. Ouvrez un projet pour voir toutes les créations.',
-    items:()=>['bil','ft','sdlv','octrose','ody','affiches','flunch'].map(PRJ).filter(Boolean).map(p=>projItem(p,'design')),unit:['projet','projets']}
+    note:'Identités, visuels de partenariat, billets, textile, newsletter et affiches. Ouvrez un projet pour voir toutes les créations.',
+    items:()=>['bil','ft','sdlv','octrose','ody','affiches'].map(PRJ).filter(Boolean).map(p=>projItem(p,'design')),unit:['projet','projets']}
 };
 const APPKEYS=['tube','stories','reels','post','link','design'];
 function appIcon(k,cls){const s=el('span','appic '+(cls||''));s.setAttribute('aria-hidden','true');const i=el('img');i.src='media/apps/'+k+'.webp';i.alt='';i.decoding='async';s.appendChild(i);return s;}
