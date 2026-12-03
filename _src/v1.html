@@ -697,7 +697,7 @@ html:not(.nointro) body{overflow:hidden}
       <div class="dock">
         <span class="mono">Alternance · 2024 – 2026</span>
         <h2>YO Agency</h2>
-        <p>Mes projets en agence événementielle 360° : vidéos d'événement et communication interne pour les clients de l'agence. Ouvrez le feed pour voir les projets, avec le brief, la problématique et les résultats.</p>
+        <p>Mes projets en agence événementielle 360° : vidéos d'événement et communication interne pour les clients de l'agence. Ils sont rangés par format dans mes applis : les vidéos dans VDN Tube, la newsletter et les affiches dans VDN Design.</p>
         <div class="counter"><b id="yo-count">00</b><span class="mono">projets<br>réalisés</span></div>
       </div>
       <div class="mgroups" id="yo-groups"></div>
@@ -708,7 +708,7 @@ html:not(.nointro) body{overflow:hidden}
     <div class="sec-head">
       <span class="mono k">Formation · BTS & Bachelor</span>
       <h2>École</h2>
-      <p>Projets menés pendant ma formation en école. Ouvrez le feed pour voir le brief, la problématique et les résultats de chaque projet.</p>
+      <p>Projets menés pendant ma formation en école, rangés par format dans mes applis : le film dans VDN Tube, les présentations et visuels dans VDN Design.</p>
     </div>
     <div class="bento" id="bento"></div>
   </section>
@@ -1396,6 +1396,10 @@ fix(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNo
     [/^(\d+) réalisations? en agence$/,m=>m[1]+(m[1]==='1'?' project':' projects')+' at the agency'],
     [/^(\d+) projets? d’école$/,m=>m[1]+(m[1]==='1'?' school project':' school projects')],
     [/^(.+), (\d+) stories$/,m=>tr(m[1])+', '+m[2]+' stories'],
+    [/^Voir : (.+)$/,m=>'See: '+tr(m[1])],
+    [/^Ouvrir (VDN \w+)$/,m=>'Open '+m[1]],
+    [/^← Retour à (VDN \w+)$/,m=>'← Back to '+m[1]],
+    [/^(\d+) (posts?|séries?|slides?)$/,m=>m[1]+' '+({post:'post',posts:'posts','série':'series','séries':'series',slide:'slide',slides:'slides'})[m[2]]],
     [/^Lire le post : (.+)$/,m=>'Read the post: '+tr(m[1])],
     [/^Voir le projet : (.+)$/,m=>'See the project: '+tr(m[1])],
     [/^Ouvrir le feed (.+)$/,m=>'Open the '+tr(m[1])+' feed'],

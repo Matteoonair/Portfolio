@@ -44,7 +44,7 @@ function openIG(){
 function igCarousel(p,back){
   const imgs=p.images;let i=0;const box=el('div','igcar');const fig=el('figure');const im=el('img');fig.appendChild(im);
   const dots=el('div','igdots');imgs.forEach(()=>dots.appendChild(el('i')));
-  const nav=el('div','lnav');const bk=el('button','btn small','← Retour au profil'),pv=el('button','btn small','‹'),cnt=el('span','mono',''),nx=el('button','btn small','›');[bk,pv,nx].forEach(b=>b.type='button');nav.append(bk,pv,cnt,nx);
+  const nav=el('div','lnav');const bk=el('button','btn small',(back&&back.label)||'← Retour au profil'),pv=el('button','btn small','‹'),cnt=el('span','mono',''),nx=el('button','btn small','›');[bk,pv,nx].forEach(b=>b.type='button');nav.append(bk,pv,cnt,nx);
   const show=()=>{im.src=imgs[i][0];im.alt=imgs[i][1]||'';cnt.textContent=(i+1)+' / '+imgs.length;[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));pv.disabled=i===0;nx.disabled=i===imgs.length-1;};
   pv.addEventListener('click',()=>{if(i>0){i--;show();}});nx.addEventListener('click',()=>{if(i<imgs.length-1){i++;show();}});bk.addEventListener('click',back);
   let x0=null;fig.addEventListener('pointerdown',e=>x0=e.clientX);fig.addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(d<-40&&i<imgs.length-1){i++;show();}if(d>40&&i>0){i--;show();}});

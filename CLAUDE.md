@@ -14,7 +14,7 @@ Ce script réécrit `index.html` à la racine.
 
 - `_src/tun.html` : les données. Il contient `PROJECTS` (fiches projets), `LIVE` (vidéos des matchs) et `POSTS` (posts LinkedIn). C'est là qu'on ajoute un projet ou un post.
 - `_src/v1.html` : la page de base (structure, sections, styles, dictionnaire anglais `EN` et règles `RULES`).
-- `_src/li.js`, `_src/li.css` : les feeds LinkedIn, Design, YO Agency et École, et les en-têtes de profil (`FEEDS`, `profHead`).
+- `_src/li.js`, `_src/li.css` : les 6 applis VDN (`APPS` en fin de fichier : Tube, Stories, Reels, Post, Link, Design). Chaque contenu est rangé dans l'appli de son format ; un nouveau contenu s'ajoute dans la liste `items` de la bonne appli. Icônes et noms des applis dans `media/apps/`.
 - `_src/ig.js`, `_src/ig.css` : le feed Instagram.
 - `_src/u*.js`, `_src/u*.css`, `_src/tint.css` : retouches d'interface.
 - `_src/tun-en.json`, `_src/extra-en.json` : les traductions anglaises (clé = texte français exact). **À chaque texte ajouté, ajoute sa traduction dans `extra-en.json`**, sinon il reste en français sur la version anglaise.
@@ -31,7 +31,7 @@ Ce script réécrit `index.html` à la racine.
 
 ## Règles du site
 
-- Aucune miniature n'est cliquable. On voit les projets uniquement en ouvrant un feed (Instagram, LinkedIn, Design, YO Agency, École).
+- Aucune miniature n'est cliquable. On voit les contenus uniquement en ouvrant une appli (VDN Tube, Stories, Reels, Post, Link, Design), rangés par format et non par source. YO Agency et École renvoient vers les applis filtrées sur leurs projets.
 - Icônes des feeds : même DA que l'icône Design (Bézier, fond sombre en dégradé, accent jaune). Ne reproduis pas de vrais logos de marques.
 - Pas de clients, de chiffres ni de témoignages inventés. L'alternance n'est pas du freelance. S'il manque une info, signale-la au lieu de l'inventer.
 - Pour chaque photo ou visuel qui n'est pas de Mattéo, indique le crédit (par exemple « Photos : Levallois Metropolitans »).

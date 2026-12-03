@@ -20,10 +20,10 @@ function openLI(){
     b.addEventListener('click',()=>openLIPost(p));grid.appendChild(b);});
   root.appendChild(grid);
   openViewer([root]);}
-function netGroup(){const g=el('div','mgroup');const h=el('div','mghead');const ht=el('div');ht.appendChild(el('h3',null,'Réseaux & design'));
-  ht.appendChild(el('p',null,'Ouvrez un réseau pour voir mes créations comme dans l’application : le profil Instagram avec ses stories à la une, le fil LinkedIn avec les posts dont j’écris les textes, et mes créations graphiques pour le club.'));
-  h.append(ht);const list=el('div','netlist');list.append(igTile(),liTile(),dzTile());g.append(h,list);return g;}
-function openLIPost(p){const root=el('div','lip');const bk=el('button','btn small','← Retour au fil');bk.type='button';bk.addEventListener('click',openLI);root.appendChild(bk);
+function netGroup(){const g=el('div','mgroup');const h=el('div','mghead');const ht=el('div');ht.appendChild(el('h3',null,'Mes applis'));
+  ht.appendChild(el('p',null,'Chaque format a son appli : les films dans VDN Tube, les stories, les reels, les posts, les textes LinkedIn et le design. Ouvrez une appli pour voir tout ce que j’ai réalisé dans ce format.'));
+  h.append(ht);const list=el('div','netlist applist');APPKEYS.forEach(k=>list.appendChild(appTile(k)));g.append(h,list);return g;}
+function openLIPost(p,back){const root=el('div','lip');const bk=el('button','btn small',back?'← Retour à VDN Link':'← Retour au fil');bk.type='button';bk.addEventListener('click',back||openLI);root.appendChild(bk);
   const c=el('article','lif');const top=el('div','lift');const a=el('span','liav sm');const i=el('img');i.src='media/metropolitans-logo.png';i.alt='';a.appendChild(i);
   const w=el('div');w.appendChild(el('b',null,'Levallois Metropolitans'));w.appendChild(el('span',null,(p.date?fmt(p.date):'Saison 2026-27')+' · '+(p.full==='video'?'vidéo + texte de Mattéo':p.full?'visuel + texte de Mattéo':'texte de Mattéo')));
   top.append(a,w);c.appendChild(top);c.appendChild(el('p','libody open',p.copy.trim()));
@@ -81,9 +81,7 @@ const FEEDS={
     chips:null,note:'Projets menés pendant ma formation en école. Ouvrez un projet pour voir le brief, la problématique et les résultats.'}
 };
 function feedIcon(k,cls){const f=FEEDS[k];const s=el('span','dzbig '+(cls||''));s.setAttribute('aria-hidden','true');if(f.bg)s.style.background=f.bg;s.innerHTML=f.svg;return s;}
-function feedTile(k){const f=FEEDS[k];const ps=f.list();
-  const b=netRow('Ouvrir le feed '+f.name,feedIcon(k),f.name,f.rowSub(ps.length),ps.filter(p=>p.poster).slice(0,4).map(p=>p.poster),false);
-  b.addEventListener('click',()=>openFeed(k));return b;}
+function feedTile(k){const f=document.createDocumentFragment();APPKEYS.filter(a=>APPS[a].items().some(x=>x.origin===k)).forEach(a=>f.appendChild(appTile(a,k)));return f;}
 function openFeed(k){if(typeof setU==='function')setU(null);const f=FEEDS[k];const ps=f.list();const root=el('div','lip dzp');
   const tags=f.chips||[...new Set(ps.flatMap(p=>(p.tags||[]).slice(0,1)))].slice(0,6);
   root.appendChild(profHead({art:f.art,avatar:feedIcon(k),kicker:f.kicker,name:f.name,sub:f.sub,
@@ -96,3 +94,58 @@ function openFeed(k){if(typeof setU==='function')setU(null);const f=FEEDS[k];con
     b.addEventListener('click',()=>{const bk=el('button','btn small dzback','← Retour au feed '+f.name);bk.type='button';bk.addEventListener('click',()=>openFeed(k));openViewer([bk,projectSheet(p)]);if(typeof setU==='function')setU(p.id);});
     grid.appendChild(b);});
   root.appendChild(grid);openViewer([root]);}
+
+/* ── Applis VDN : chaque contenu est rangé dans l'appli de son format ── */
+const PRJ=id=>PROJECTS.find(p=>p.id===id);
+const ORIG={metro:'Metropolitans',yo:'YO Agency',ecole:'École'};
+const origOf=p=>p&&HOME[p.id]?HOME[p.id][0]:'ecole';
+const projItem=(p,app)=>({origin:origOf(p),thumb:p.poster||(p.images&&p.images[0]&&p.images[0][0]),title:p.titre,video:!!p.video,
+  open:back=>{const bk=el('button','btn small dzback','← Retour à '+APPS[app].name);bk.type='button';bk.addEventListener('click',back);openViewer([bk,projectSheet(p)]);if(typeof setU==='function')setU(p.id);}});
+const APPS={
+  tube:{name:'VDN Tube',kicker:'Films et vidéos montées',
+    note:'Les vidéos que j’ai tournées et montées de A à Z : aftermovie, vidéo de présentation et film de campagne. Ouvrez une vidéo pour voir le brief, la problématique et les résultats.',
+    items:()=>['ftf','snow','mallette'].map(PRJ).filter(Boolean).map(p=>projItem(p,'tube')),unit:['vidéo','vidéos']},
+  stories:{name:'VDN Stories',kicker:'Stories Instagram du club',
+    note:'Stories tournées au téléphone pour le compte Instagram des Levallois Metropolitans : entraînements, avant-match et matchs publiés en direct.',
+    items:()=>{const {tr,train}=igData();const out=[];
+      if(tr.length)out.push({origin:'metro',thumb:'media/'+train.clips[0][0]+'.jpg',title:'Entraînements',sub:tr.length+' stories',story:true,open:back=>{back.label='← Retour à VDN Stories';openViewer(livePlayer(Object.assign({},train,{back}),0));}});
+      LIVE.forEach(m=>{const nm=(m.match.split(' – ')[1]||m.match);out.push({origin:'metro',thumb:'media/live/'+m.clips[Math.min(m.cover||0,m.clips.length-1)][0]+'.jpg',title:nm,sub:m.clips.length+' stories · '+(m.score||''),story:true,
+        open:back=>{back.label='← Retour à VDN Stories';openViewer(livePlayer(Object.assign({},m,{back}),0));}});});
+      return out;},unit:['série','séries']},
+  reels:{name:'VDN Reels',kicker:'Vidéos courtes verticales',
+    note:'Vidéos verticales tournées pendant l’Octobre Rose Game : le t-shirt solidaire porté à l’échauffement et en match.',
+    items:()=>{const p=PRJ('octrose');if(!p||!p.vids)return [];const m={match:'T-shirt Octobre Rose',logos:[],date:'',lieu:'',dir:'media/or-tshirt/',clips:p.vids,note:'Vidéos verticales tournées pendant l’Octobre Rose Game contre Orléans.'};
+      return p.vids.map((c,i)=>({origin:'metro',thumb:'media/or-tshirt/'+c[0]+'.jpg',title:c[1],video:true,reel:true,open:back=>{back.label='← Retour à VDN Reels';openViewer(livePlayer(Object.assign({},m,{back}),i));}}));},unit:['vidéo','vidéos']},
+  post:{name:'VDN Post',kicker:'Carrousels Instagram',
+    note:'Carrousels conçus pour le compte Instagram du club. Ouvrez un post pour le faire défiler slide par slide.',
+    items:()=>{const p=PRJ('orcar');return p?[{origin:'metro',thumb:p.images[0][0],title:p.titre,sub:p.images.length+' slides',open:back=>{back.label='← Retour à VDN Post';igCarousel(p,back);}}]:[];},unit:['post','posts']},
+  link:{name:'VDN Link',kicker:'Posts LinkedIn rédigés',
+    note:'J’écris les textes de ces posts pour la page LinkedIn du club. Sauf mention contraire, les visuels et photos sont réalisés par le club.',
+    items:()=>liPosts().map(p=>{const q=(p.texte||'').match(/«\s*(.+?)\s*»/);return {origin:'metro',thumb:p.image,hook:q?q[1]:(p.copy.split('\n')[0]||''),title:(p.texte||'').split(':')[0],video:!!p.video,read:true,open:back=>openLIPost(p,back)};}),unit:['post','posts']},
+  design:{name:'VDN Design',kicker:'Créations graphiques',
+    note:'Identités, visuels de partenariat, billets, textile, newsletter, affiches et présentations. Ouvrez un projet pour voir toutes les créations.',
+    items:()=>['bil','ft','sdlv','octrose','ody','affiches','flunch'].map(PRJ).filter(Boolean).map(p=>projItem(p,'design')),unit:['projet','projets']}
+};
+const APPKEYS=['tube','stories','reels','post','link','design'];
+function appIcon(k,cls){const s=el('span','appic '+(cls||''));s.setAttribute('aria-hidden','true');const i=el('img');i.src='media/apps/'+k+'.webp';i.alt='';i.decoding='async';s.appendChild(i);return s;}
+function appTile(k,origin){const a=APPS[k];let it=a.items();if(origin)it=it.filter(x=>x.origin===origin);
+  const n=it.length,u=a.unit[n>1?1:0];
+  const b=netRow('Ouvrir '+a.name,appIcon(k),a.name,a.kicker+' · '+n+' '+u,it.map(x=>x.thumb).filter(Boolean).slice(0,4),k==='stories'||k==='reels');
+  b.addEventListener('click',()=>openApp(k,origin||''));return b;}
+function openApp(k,origin){if(typeof setU==='function')setU(null);const a=APPS[k];const all=a.items();
+  const origins=[...new Set(all.map(x=>x.origin))];let cur=origins.includes(origin)?origin:'';
+  const root=el('div','lip dzp appv');
+  const head=el('header','apph');const cov=el('div','appcov');const nm=el('img');nm.src='media/apps/'+k+'-nom.webp';nm.alt=a.name;cov.appendChild(nm);head.appendChild(cov);
+  const body=el('div','apphb');body.appendChild(appIcon(k,'big'));const id=el('div','phid');id.appendChild(el('span','mono phk',a.kicker));id.appendChild(el('h2','phn',a.name));id.appendChild(el('p','phs',a.note));body.appendChild(id);head.appendChild(body);
+  root.appendChild(head);
+  const tabs=el('div','apptabs');const grid=el('div','ligrid'+(k==='stories'||k==='reels'?' tall':''));
+  const draw=()=>{grid.textContent='';const it=all.filter(x=>!cur||x.origin===cur);
+    [...tabs.children].forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.o===cur)));
+    it.forEach(x=>{const b=el('button','licell'+(x.thumb?'':' txt'));b.type='button';b.setAttribute('aria-label',(x.read?'Lire le post : ':'Voir : ')+x.title);
+      if(x.thumb){const im=el('img');im.src=x.thumb;im.alt='';im.loading='lazy';b.appendChild(im);}else b.appendChild(el('span','lihook',x.hook||x.title));
+      if(x.video||x.story)b.appendChild(el('span','livid','▶'));
+      const f=el('span','licf');f.appendChild(el('span','lictx',x.title));if(x.sub)f.appendChild(el('span','mono lir',x.sub));
+      if(origins.length>1)f.appendChild(el('span','mono appo',ORIG[x.origin]));
+      b.appendChild(f);const back=()=>openApp(k,cur);b.addEventListener('click',()=>x.open(back));grid.appendChild(b);});};
+  if(origins.length>1){[['','Tout'],...origins.map(o=>[o,ORIG[o]])].forEach(([o,l])=>{const t=el('button','mono',l);t.type='button';t.dataset.o=o;t.addEventListener('click',()=>{cur=o;draw();});tabs.appendChild(t);});root.appendChild(tabs);}
+  root.appendChild(grid);draw();openViewer([root]);}
