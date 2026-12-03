@@ -25,7 +25,7 @@ function netGroup(){const g=el('div','mgroup');const h=el('div','mghead');const 
   h.append(ht);const list=el('div','netlist applist');APPKEYS.forEach(k=>list.appendChild(appTile(k)));g.append(h,list);return g;}
 function openLIPost(p,back){const root=el('div','lip');const bk=el('button','btn small',back?'← Retour à VDN Link':'← Retour au fil');bk.type='button';bk.addEventListener('click',back||openLI);root.appendChild(bk);
   const c=el('article','lif');const top=el('div','lift');const a=el('span','liav sm');const i=el('img');i.src='media/metropolitans-logo.png';i.alt='';a.appendChild(i);
-  const w=el('div');w.appendChild(el('b',null,'Levallois Metropolitans'));w.appendChild(el('span',null,(p.date?fmt(p.date):'Saison 2026-27')+' · '+(p.full==='video'?'vidéo + texte de Mattéo':p.full?'visuel + texte de Mattéo':'texte de Mattéo')));
+  const w=el('div');w.appendChild(el('b',null,'Levallois Metropolitans'));w.appendChild(el('span',null,(p.date?new Date(p.date+'T12:00:00').toLocaleDateString(window.LANG==='en'?'en-GB':'fr-FR',{day:'numeric',month:'long',year:'numeric'}):'Saison 2026-27')+' · '+(p.full==='video'?'vidéo + texte de Mattéo':p.full?'visuel + texte de Mattéo':'texte de Mattéo')));
   top.append(a,w);c.appendChild(top);c.appendChild(el('p','libody open',p.copy.trim()));
   if(p.video){const v=el('video');v.src=p.video;v.controls=true;v.playsInline=true;if(p.image)v.poster=p.image;c.appendChild(v);}
   else if(p.image){const im=el('img','limg');im.src=p.image;im.alt=p.texte||'';c.appendChild(im);}
