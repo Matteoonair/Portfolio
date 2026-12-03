@@ -120,5 +120,12 @@ s = s.replace('</head>', open(os.path.join(D, 'u.css'), encoding='utf-8').read()
 s = s.replace('</head>', open(os.path.join(D, 'u2.css'), encoding='utf-8').read() + '</head>', 1)
 s = s.replace('</head>', open(os.path.join(D, 'tint.css'), encoding='utf-8').read() + '</head>', 1)
 s = s.replace('</head>', '<style>html,body{overflow-x:clip}@media (max-width:480px){.brand{font-size:0!important;gap:0!important}.brand .sep{display:none}}</style>\n</head>', 1)
+
+# animation d'ouverture avec le personnage (1re visite), sinon intro classique
+import re as _re
+_m=_re.search(r"<script>\n\(function\(\)\{\n  var el=document\.getElementById\('intro'\);.*?\}\)\(\);\n</script>", s, flags=_re.S)
+assert _m, 'intro script introuvable'
+s = s[:_m.start()] + '<script>\n' + open(os.path.join(D, 'intro.js'), encoding='utf-8').read().replace('__STROKES__', open(os.path.join(D, 'intro-strokes.json'), encoding='utf-8').read().strip()) + '</script>' + s[_m.end():]
+s = s.replace('</head>', '<style>#intro canvas.perso{position:absolute;inset:0;display:block}#intro .skip{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:2;font:600 13px/1 Manrope,system-ui,sans-serif;color:#EDEAE4;background:rgba(14,16,19,.7);border:1px solid rgba(237,234,228,.25);border-radius:999px;padding:10px 16px;cursor:pointer}#intro .skip:focus-visible{outline:2px solid #F2B33D;outline-offset:2px}</style>\n</head>', 1)
 open(os.path.join(D, '..', 'index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s))

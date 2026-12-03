@@ -19,6 +19,7 @@ Ce script réécrit `index.html` à la racine.
 - `_src/u*.js`, `_src/u*.css`, `_src/tint.css` : retouches d'interface.
 - `_src/tun-en.json`, `_src/extra-en.json` : les traductions anglaises (clé = texte français exact). **À chaque texte ajouté, ajoute sa traduction dans `extra-en.json`**, sinon il reste en français sur la version anglaise.
 - `_src/fix.json` : remplacements appliqués à la construction.
+- `_src/intro.js` + `_src/intro-strokes.json` : l'animation d'ouverture (personnage de Mattéo qui court, tague « VDN Social Studio » et saute dans une plaque d'égout). Poses dans `media/intro/`. Jouée à la 1re visite seulement (version courte sur mobile), `?intro=1` pour la revoir.
 - Les images et vidéos vont dans `media/`, en JPG d'environ 1600 px de large au plus.
 
 `_src/` et ce fichier ne sont pas mis en ligne (voir `.assetsignore`).
