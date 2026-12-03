@@ -113,3 +113,5 @@
 .licf .appo{font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .viewer:has(.lip),.viewer:has(.dzback){background:#060709}
 </style>
+
+<style>@media (min-width:821px){#metropolitans .mtitle h2{font-size:min(4.6vw,60px)!important;letter-spacing:-.01em}}</style>
