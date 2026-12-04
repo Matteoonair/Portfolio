@@ -14,7 +14,7 @@ Ce script réécrit `index.html` à la racine.
 
 - `_src/tun.html` : les données. Il contient `PROJECTS` (fiches projets), `LIVE` (vidéos des matchs) et `POSTS` (posts LinkedIn). C'est là qu'on ajoute un projet ou un post.
 - `_src/v1.html` : la page de base (structure, sections, styles, dictionnaire anglais `EN` et règles `RULES`).
-- `_src/li.js`, `_src/li.css` : les 6 applis VDN (`APPS` en fin de fichier : Tube, Stories, Reels, Post, Link, Design). Chaque contenu est rangé dans l'appli de son format ; un nouveau contenu s'ajoute dans la liste `items` de la bonne appli. Icônes et noms des applis dans `media/apps/`.
+- `_src/li.js`, `_src/li.css` : les 7 applis VDN (`APPS` en fin de fichier : Tube, Stories, Reels, Post, Link, Design, Photos ; Photos est vide pour l'instant et affiche « bientôt » tant que `items` renvoie une liste vide). Chaque contenu est rangé dans l'appli de son format ; un nouveau contenu s'ajoute dans la liste `items` de la bonne appli. Icônes et noms des applis dans `media/apps/`.
 - `_src/ig.js`, `_src/ig.css` : le feed Instagram.
 - `_src/u*.js`, `_src/u*.css`, `_src/tint.css` : retouches d'interface.
 - `_src/tun-en.json`, `_src/extra-en.json` : les traductions anglaises (clé = texte français exact). **À chaque texte ajouté, ajoute sa traduction dans `extra-en.json`**, sinon il reste en français sur la version anglaise.

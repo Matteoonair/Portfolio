@@ -132,3 +132,4 @@
 .pj .hd h3.ttl img{display:block;width:auto;max-width:100%;max-height:150px;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
 @media (max-width:560px){.pj .hd h3.ttl img{max-height:110px}}
 </style>
+<style>.appsoon{display:grid;justify-items:center;gap:10px;text-align:center;padding:40px 16px;border:1px dashed var(--line);border-radius:18px;margin-top:16px;color:var(--muted)}.appsoon .appic.big{width:84px;height:84px;margin:0}</style>

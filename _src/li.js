@@ -21,7 +21,7 @@ function openLI(){
   root.appendChild(grid);
   openViewer([root]);}
 function netGroup(){const g=el('div','mgroup');const h=el('div','mghead');const ht=el('div');ht.appendChild(el('h3',null,'Mes applis'));
-  ht.appendChild(el('p',null,'Chaque format a son appli : les films dans VDN Tube, les stories, les reels, les posts, les textes LinkedIn et le design. Ouvrez une appli pour voir tout ce que j’ai réalisé dans ce format.'));
+  ht.appendChild(el('p',null,'Chaque format a son appli : les films dans VDN Tube, les stories, les reels, les posts, les textes LinkedIn, le design et les photos. Ouvrez une appli pour voir tout ce que j’ai réalisé dans ce format.'));
   h.append(ht);const list=el('div','netlist applist');APPKEYS.forEach(k=>list.appendChild(appTile(k)));g.append(h,list);return g;}
 function openLIPost(p,back){const root=el('div','lip');const bk=el('button','btn small',back?'← Retour à VDN Link':'← Retour au fil');bk.type='button';bk.addEventListener('click',back||openLI);root.appendChild(bk);
   const c=el('article','lif');const top=el('div','lift');const a=el('span','liav sm');const i=el('img');i.src='media/metropolitans-logo.png';i.alt='';a.appendChild(i);
@@ -126,11 +126,14 @@ const APPS={
     note:'Identités, visuels de partenariat, billets, textile, newsletter et affiches. Ouvrez un projet pour voir toutes les créations.',
     items:()=>['tshirt','bil','ft','sdlv','octrose','ody','affiches'].map(PRJ).filter(Boolean).map(p=>projItem(p,'design')),unit:['projet','projets']}
 };
-const APPKEYS=['tube','stories','reels','post','link','design'];
+APPS.photos={name:'VDN Photos',kicker:'Photographie',soon:'Photos en cours de retouche, bientôt en ligne.',
+  note:'Les photos que je prends : matchs, événements et shootings. Ouvrez une série pour la voir en grand.',
+  items:()=>[],unit:['photo','photos']};
+const APPKEYS=['tube','stories','reels','post','link','design','photos'];
 function appIcon(k,cls){const s=el('span','appic '+(cls||''));s.setAttribute('aria-hidden','true');const i=el('img');i.src='media/apps/'+k+'.webp';i.alt='';i.decoding='async';s.appendChild(i);return s;}
 function appTile(k,origin){const a=APPS[k];let it=a.items();if(origin)it=it.filter(x=>x.origin===origin);
-  const n=it.length,u=a.unit[n>1?1:0];
-  const b=netRow('Ouvrir '+a.name,appIcon(k),a.name,a.kicker+' · '+n+' '+u,it.map(x=>x.thumb).filter(Boolean).slice(0,4),k==='stories'||k==='reels');
+  const n=it.length,u=a.unit[n>1?1:0];const sub=!n&&a.soon?a.kicker+' · bientôt':a.kicker+' · '+n+' '+u;
+  const b=netRow('Ouvrir '+a.name,appIcon(k),a.name,sub,it.map(x=>x.thumb).filter(Boolean).slice(0,4),k==='stories'||k==='reels');
   b.addEventListener('click',()=>openApp(k,origin||''));return b;}
 function openApp(k,origin){if(typeof setU==='function')setU(null);const a=APPS[k];const all=a.items();
   const origins=[...new Set(all.map(x=>x.origin))];let cur=origins.includes(origin)?origin:'';
@@ -148,4 +151,4 @@ function openApp(k,origin){if(typeof setU==='function')setU(null);const a=APPS[k
       if(origins.length>1)f.appendChild(el('span','mono appo',ORIG[x.origin]));
       b.appendChild(f);const back=()=>openApp(k,cur);b.addEventListener('click',()=>x.open(back));grid.appendChild(b);});};
   if(origins.length>1){[['','Tout'],...origins.map(o=>[o,ORIG[o]])].forEach(([o,l])=>{const t=el('button','mono',l);t.type='button';t.dataset.o=o;t.addEventListener('click',()=>{cur=o;draw();});tabs.appendChild(t);});root.appendChild(tabs);}
-  root.appendChild(grid);draw();openViewer([root]);}
+  root.appendChild(grid);draw();if(!all.length&&a.soon){const e=el('div','appsoon');e.appendChild(appIcon(k,'big'));e.appendChild(el('p',null,a.soon));root.appendChild(e);}openViewer([root]);}
