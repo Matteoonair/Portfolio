@@ -750,6 +750,11 @@ html:not(.nointro) body{overflow:hidden}
 </style>
 <style>@media (max-width:560px){.pj .hd h3{font-size:min(8.4vw,38px);overflow-wrap:anywhere}}</style>
 <style>
+.pj .hd h3.ttl{transform:none;-webkit-text-stroke:0;text-shadow:none;margin:6px 0 0;line-height:0}
+.pj .hd h3.ttl img{display:block;width:auto;max-width:100%;max-height:150px;height:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+@media (max-width:560px){.pj .hd h3.ttl img{max-height:110px}}
+</style>
+<style>
 /* Instagram : tuile logo + profil */
 .igtile{display:grid;justify-items:center;gap:10px;width:min(300px,100%);padding:34px 20px 26px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font:inherit;transition:transform .2s,border-color .2s}
 .igtile:hover,.igtile:focus-visible{transform:translateY(-3px);border-color:var(--accent)}
@@ -1913,7 +1918,8 @@ function groupBlock(title,desc,cards,icon){
 function projectSheet(p){
   const w=el('article','pj');
   const hd=el('div','hd');hd.style.cssText=`--c1:${p.c1};--c2:${p.c2};--ink:${p.ink}`;
-  hd.appendChild(el('span','mono',p.kicker));hd.appendChild(el('h3',null,p.titre));w.appendChild(hd);
+  hd.appendChild(el('span','mono',p.kicker));(()=>{const TT=['tshirt','orcar','octrose','snow','ftf','flunch','ody','mallette','affiches','ft','sdlv','bil'];const h=el('h3',TT.includes(p.id)?'ttl':null);
+    if(TT.includes(p.id)){const im=el('img');im.src='media/titres/'+p.id+'.webp';im.alt=p.titre;im.decoding='async';h.appendChild(im);}else h.textContent=p.titre;hd.appendChild(h);})();w.appendChild(hd);
   const bd=el('div','bd');
   const tg=el('div','tags');p.tags.forEach(t=>tg.appendChild(el('span','tag',t)));bd.appendChild(tg);
   const qa=el('div','qa');

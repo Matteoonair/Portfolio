@@ -23,6 +23,7 @@ Ce script réécrit `index.html` à la racine.
 - Haut de page : titre « Des contenus qui font bouger. » et logo badge ovale (`logo/vdn-logo-blanc.svg`), injecté par `build.py` à la place de l'ancien mur défilant.
 - Arrière-plan : grain de pellicule + halos jaunes flous qui bougent lentement (`.amb`, injecté par `build.py`).
 - `_src/intro.js` + `_src/intro-strokes.json` : l'animation d'ouverture (personnage de Mattéo qui court, tague « VDN Social Studio » et saute dans une plaque d'égout). Poses dans `media/intro/`. Jouée à la 1re visite seulement (version courte sur mobile), `?intro=1` pour la revoir.
+- Titres des fiches projet : images dans `media/titres/<id>.webp` (style VDN Tube : tag blanc + lettres bulles à la couleur du projet, faites avec ChatGPT). Liste `TT` dans `projectSheet` (`_src/v1.html`) ; sans image, le titre texte s'affiche.
 - Les images et vidéos vont dans `media/`, en JPG d'environ 1600 px de large au plus.
 
 `_src/` et ce fichier ne sont pas mis en ligne (voir `.assetsignore`).
