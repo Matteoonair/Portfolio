@@ -35,7 +35,7 @@ Ce script réécrit `index.html` à la racine.
 
 ## Règles du site
 
-- Aucune miniature n'est cliquable. On voit les contenus uniquement en ouvrant une appli (VDN Tube, Stories, Reels, Post, Link, Design), rangés par format et non par source. YO Agency et École renvoient vers les applis filtrées sur leurs projets.
+- Aucune miniature n'est cliquable (sauf les bulles « En direct des matchs », qui ouvrent les stories du match comme des stories à la une). On voit les contenus uniquement en ouvrant une appli (VDN Tube, Stories, Reels, Post, Link, Design), rangés par format et non par source. YO Agency et École renvoient vers les applis filtrées sur leurs projets.
 - Icônes des applis : stickers dans la DA du logo (tag VDN blanc, script ou lettres bulles jaunes #F2B33D, contours épais). Ne reproduis pas de vrais logos de marques.
 - Pas de clients, de chiffres ni de témoignages inventés. L'alternance n'est pas du freelance. S'il manque une info, signale-la au lieu de l'inventer.
 - Pour chaque photo ou visuel qui n'est pas de Mattéo, indique le crédit (par exemple « Photos : Levallois Metropolitans »).

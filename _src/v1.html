@@ -1397,6 +1397,7 @@ fix(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNo
     [/^(\d+) projets? d’école$/,m=>m[1]+(m[1]==='1'?' school project':' school projects')],
     [/^(.+), (\d+) stories$/,m=>tr(m[1])+', '+m[2]+' stories'],
     [/^Voir : (.+)$/,m=>'See: '+tr(m[1])],
+    [/^Voir les stories : (.+)$/,m=>'Watch the stories: '+tr(m[1])],
     [/^Ouvrir (VDN \w+)$/,m=>'Open '+m[1]],
     [/^← Retour à (VDN \w+)$/,m=>'← Back to '+m[1]],
     [/^(\d+) (posts?|séries?|slides?)$/,m=>m[1]+' '+({post:'post',posts:'posts','série':'series','séries':'series',slide:'slide',slides:'slides'})[m[2]]],

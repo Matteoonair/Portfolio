@@ -37,12 +37,12 @@ s = s[:i] + """  if(LIVE.length){const dock=document.querySelector('#metropolita
     const hh=el('p','mono hl-h');hh.appendChild(el('span','rec-dot'));hh.appendChild(document.createTextNode('En direct des matchs'));hl.appendChild(hh);
     const row=el('div','hl-row');const NM={fos:'Fos',poitiers:'Poitiers',orleans:'Orléans',asa:'Alsace'};
     LIVE.forEach(m=>{const k=((m.logos||[])[1]||'').split('/').pop().replace('.png','');const nm=NM[k]||(m.match.split(' – ')[1]||m.match).split(' ')[0];
-      const b=el('div','hl-b hl-static');
+      const b=el('button','hl-b');b.type='button';b.setAttribute('aria-label','Voir les stories : '+nm);b.addEventListener('click',()=>openViewer(livePlayer(m,0)));
       const ring=el('span','hl-ring'+(m.win===true?' w':''));const im=el('img');im.src='media/live/'+m.clips[Math.min(m.cover||0,m.clips.length-1)][0]+'.jpg';im.alt='';im.loading='lazy';ring.appendChild(im);
       if((m.logos||[])[1]){const lg=el('img','hl-logo');lg.src=m.logos[1];lg.alt='';ring.appendChild(lg);}
       b.appendChild(ring);b.appendChild(el('span','hl-n',nm));b.appendChild(el('span','hl-s mono',m.score||''));
       row.appendChild(b);});
-    hl.appendChild(row);hl.appendChild(el('p','mono hl-t',tot+' vidéos · '+LIVE.length+' matchs · à voir dans Instagram, en stories à la une'));cnt.after(hl);}}""" + s[j:]
+    hl.appendChild(row);hl.appendChild(el('p','mono hl-t',tot+' vidéos · '+LIVE.length+' matchs · touchez une bulle pour les voir'));cnt.after(hl);}}""" + s[j:]
 s = s.replace('</head>', """<style>
 .hl{margin-top:22px}
 .hl-h{display:flex;align-items:center;gap:8px;margin:0 0 12px}

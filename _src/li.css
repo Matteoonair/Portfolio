@@ -115,3 +115,10 @@
 </style>
 
 <style>@media (min-width:821px){#metropolitans .mtitle h2{font-size:min(4.6vw,60px)!important;letter-spacing:-.01em}}</style>
+<style>
+.viewer{background:#060709}
+.lmteams.sm{width:100%}
+.lmteams.sm .team{flex:1 1 0;min-width:0}
+.lmteams.sm .team.away{justify-content:flex-end;text-align:right}
+.lmteams.sm .team b{min-width:0;white-space:normal;font-size:10.5px;line-height:1.15;letter-spacing:-.01em}
+</style>

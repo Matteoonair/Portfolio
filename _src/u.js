@@ -25,6 +25,7 @@ const UCFG={
 const uDeco=(()=>{const d=document.createElement('div');d.className='u-deco';d.setAttribute('aria-hidden','true');viewer.insertBefore(d,viewer.firstChild);return d;})();
 function uRand(seed){let x=seed>>>0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return ((x>>>0)%10000)/10000;};}
 function setU(id){
+  id=null; /* fonds à thème désactivés : fond sombre neutre pour tous les projets */
   const u=id==null?null:(UNI[id]||id);
   if(!u){viewer.removeAttribute('data-u');UFX.stop();uDeco.innerHTML='';return;}
   viewer.setAttribute('data-u',u);const c=UCFG[u]||{f:[],n:0};const r=uRand([...u].reduce((a,ch)=>a*31+ch.charCodeAt(0),7));
