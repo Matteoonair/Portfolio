@@ -122,3 +122,8 @@
 .lmteams.sm .team.away{justify-content:flex-end;text-align:right}
 .lmteams.sm .team b{min-width:0;white-space:normal;font-size:10.5px;line-height:1.15;letter-spacing:-.01em}
 </style>
+<style>
+@font-face{font-family:'Titan One';src:url(fonts/titan-one.woff2) format('woff2');font-weight:400;font-display:swap}
+.pj .hd h3{font-family:'Titan One','Archivo',sans-serif;font-weight:400;font-stretch:normal;text-transform:uppercase;letter-spacing:.01em;line-height:1.02;color:#F2B33D;-webkit-text-stroke:.07em #0E1013;paint-order:stroke fill;text-shadow:.05em .07em 0 #0E1013;transform:rotate(-2deg);transform-origin:0 100%}
+</style>
+<style>@media (max-width:560px){.pj .hd h3{font-size:min(8.4vw,38px);overflow-wrap:anywhere}}</style>
