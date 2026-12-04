@@ -128,7 +128,26 @@ const APPS={
 };
 APPS.photos={name:'VDN Photos',kicker:'Photographie',soon:'Photos en cours de retouche, bientôt en ligne.',
   note:'Les photos que je prends : matchs, événements et shootings. Ouvrez une série pour la voir en grand.',
-  items:()=>[],unit:['photo','photos']};
+  items:()=>PHOTOSETS.map(ps=>({origin:ps.origin,thumb:ps.dir+'01-t.jpg',title:ps.titre,sub:ps.n+' photos · '+ps.date,open:back=>openPhotoSet(ps,back)})),unit:['série','séries']};
+/* séries photo de Mattéo : fichiers <dir>01.jpg … et miniatures <dir>01-t.jpg */
+var PHOTOSETS=[{id:'sdlv-fcc',origin:'metro',titre:'Sport dans la Ville × FCC Environnement',date:'28 novembre 2026',lieu:'Terrain Sport dans la Ville',n:38,dir:'media/photos/sdlv-fcc/',
+  note:'Deuxième session des Levallois Metropolitans avec les jeunes de Sport dans la Ville, avec FCC Environnement, partenaire du club.'}];
+function openPhotoSet(ps,back){const root=el('div','lip phset');const bk=el('button','btn small dzback','← Retour à VDN Photos');bk.type='button';bk.addEventListener('click',back);root.appendChild(bk);
+  const h=el('header','phsh');h.appendChild(el('span','mono phk',ps.date+' · '+ps.lieu));h.appendChild(el('h2','phn',ps.titre));h.appendChild(el('p','phs',ps.note));h.appendChild(el('p','mono phcr','Photos : Mattéo Vandenesse'));root.appendChild(h);
+  const g=el('div','phgrid');const src=i=>ps.dir+String(i).padStart(2,'0');
+  for(let i=1;i<=ps.n;i++){const b=el('button','phcell');b.type='button';b.setAttribute('aria-label','Voir la photo '+i+' sur '+ps.n);const im=el('img');im.src=src(i)+'-t.jpg';im.alt='';im.loading='lazy';im.decoding='async';b.appendChild(im);b.addEventListener('click',()=>big(i));g.appendChild(b);}
+  root.appendChild(g);
+  let lb=null,cur=1;
+  function big(i){cur=i;if(!lb){lb=el('div','phlb');lb.setAttribute('role','dialog');lb.setAttribute('aria-label',ps.titre);
+      const im=el('img');im.alt='';lb.appendChild(im);const cnt=el('span','mono phcnt');lb.appendChild(cnt);
+      const mk=(c,t,f)=>{const b=el('button','phnav '+c,t);b.type='button';b.addEventListener('click',e=>{e.stopPropagation();f();});lb.appendChild(b);return b;};
+      mk('prev','‹',()=>big(cur>1?cur-1:ps.n));mk('next','›',()=>big(cur<ps.n?cur+1:1));const cl=mk('close','✕',close);cl.setAttribute('aria-label','Fermer la photo');
+      lb.addEventListener('click',close);let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});lb.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)big(dx<0?(cur<ps.n?cur+1:1):(cur>1?cur-1:ps.n));x0=null;});
+      window.addEventListener('keydown',key,true);root.appendChild(lb);}
+    lb.querySelector('img').src=src(i)+'.jpg';lb.querySelector('.phcnt').textContent=i+' / '+ps.n;lb.hidden=false;lb.querySelector('.close').focus();}
+  function close(){if(lb){lb.hidden=true;}}
+  function key(e){if(!lb||lb.hidden||!document.body.contains(lb))return;if(e.key==='ArrowRight')big(cur<ps.n?cur+1:1);else if(e.key==='ArrowLeft')big(cur>1?cur-1:ps.n);else if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();close();return;}else return;e.stopImmediatePropagation();}
+  openViewer([root]);}
 const APPKEYS=['tube','stories','reels','post','link','design','photos'];
 function appIcon(k,cls){const s=el('span','appic '+(cls||''));s.setAttribute('aria-hidden','true');const i=el('img');i.src='media/apps/'+k+'.webp';i.alt='';i.decoding='async';s.appendChild(i);return s;}
 function appTile(k,origin){const a=APPS[k];let it=a.items();if(origin)it=it.filter(x=>x.origin===origin);
